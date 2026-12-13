@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clerical Jobs Tool</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233DF27E'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h8' stroke='%23050608' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#050608;--surface:#0E1016;--surface2:#171A23;--line:#333949;--ink:#fff;--soft:#D5DAE6;--muted:#A3ACBF;--on:#050608;
+--green:#3DF27E;--blue:#5C92FF;--violet:#B07CFF;--teal:#14E8DC;--red:#FF5252;--vanilla:#FFE79A;
+--display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 'Figtree','Segoe UI',system-ui,sans-serif}
+main{max-width:1560px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:16px 16px 20px;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);line-height:1.1}
+button{font:inherit;color:var(--ink);cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px var(--display)}
+.brand svg{width:34px;height:34px}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:5px;max-width:100%}
+.tab{flex:none;border:2px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 18px;font-weight:700}
+.tab[aria-current="page"]{background:var(--green);border-color:var(--green);color:var(--on)}
+.label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.home{display:flex;flex-direction:column;gap:20px;flex:1}
+.stage{display:flex;flex-direction:column;align-items:center;gap:28px}
+.logo-ring{width:min(84vw,360px);height:auto;display:block;overflow:visible;-webkit-tap-highlight-color:transparent}
+.seg-q{cursor:pointer;outline:none;transform-origin:180px 180px;transition:transform .22s,filter .22s}
+.seg-q path{stroke:none}
+.seg-q.lit{transform:scale(1.07);filter:brightness(1.12)}
+.seg-q:focus-visible path{stroke:#fff;stroke-width:3}
+.ring-q{transform-origin:180px 180px;transition:transform .22s}
+.ring-q path{stroke:var(--line);stroke-width:6;transition:stroke .2s}
+.ring-q.lit{transform:scale(1.07)}
+.ring-q.lit path{stroke:#fff}
+.core{cursor:pointer;outline:none}
+.core:focus-visible circle{stroke:#fff;stroke-width:3}
+#emblem{transform-origin:180px 180px}
+#emblem.lift{animation:lift .5s ease}
+@keyframes lift{35%{transform:translateY(-16px) scale(1.06)}70%{transform:translateY(5px)}}
+.read{font-family:var(--display);font-weight:800;fill:#fff;stroke:none;text-anchor:middle}
+.read2{fill:var(--muted);stroke:none;font-size:13px;font-weight:600;text-anchor:middle}
+.caption{min-height:22px;font-weight:700;text-align:center;color:var(--c,var(--soft))}
+.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:620px;margin:0 auto}
+.q{display:flex;flex-direction:column;gap:8px;text-align:left;min-width:0;min-height:108px;padding:16px;border-radius:22px;border:2px solid color-mix(in srgb,var(--c) 70%,var(--surface));background:color-mix(in srgb,var(--c) 10%,var(--surface));transition:transform .2s,background .2s,border-color .2s}
+.q:hover,.q.lit{transform:translateY(-3px);background:color-mix(in srgb,var(--c) 24%,var(--surface));border-color:var(--c)}
+.q .name{display:flex;align-items:center;gap:8px;font:800 20px/1.15 var(--display)}
+.q .name::before{content:'';flex:none;width:12px;height:12px;border-radius:4px;background:var(--c)}
+.q .state{color:var(--soft);font-size:13px;overflow-wrap:anywhere}
+.q .mini{display:none}
+@media(min-width:900px){
+  .home{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"ntw stage wc";column-gap:clamp(16px,2.6vw,44px);align-items:center;align-content:center}
+  .stage{grid-area:stage}
+  .logo-ring{width:clamp(300px,min(40vw,calc(100vh - 220px)),640px);width:clamp(300px,min(40vw,calc(100dvh - 220px)),640px)}
+  .quad{display:contents}
+  .q{width:100%;max-width:440px;min-height:clamp(190px,34vh,300px);justify-content:center;gap:12px;padding:clamp(18px,2vw,28px)}
+  .q[data-go=ntw]{grid-area:ntw;justify-self:end}
+  .q[data-go=wc]{grid-area:wc;justify-self:start}
+  .q .name{font-size:clamp(22px,2.1vw,32px)}
+  .q .state{font-size:clamp(14px,1.1vw,17px)}
+  .q .mini{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:var(--muted)}
+  .q .mini i{font-style:normal}
+  .q .mini b{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 11px;color:var(--ink)}
+}
+.panel{display:flex;flex-direction:column;gap:16px;flex:1}
+.sh{display:flex;align-items:center;gap:14px}
+.sh h2{font-size:clamp(22px,3vw,30px)}
+.num{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:var(--vanilla);color:var(--on);font:800 21px var(--display)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1}
+.card{display:flex;flex-direction:column;gap:16px;min-width:0;background:var(--surface);border:2px solid color-mix(in srgb,var(--c) 65%,var(--surface));border-radius:22px;padding:22px;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.ch{display:flex;align-items:center;gap:10px}
+.ch h3{font-size:19px;color:var(--c)}
+.tag{background:var(--ink);color:var(--on);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700}
+
+.field{display:flex;flex-direction:column;gap:8px}
+input,textarea{width:100%;background:var(--surface2);border:2px solid var(--line);border-radius:14px;color:var(--ink);font:600 16px/1.45 'Figtree','Segoe UI',system-ui,sans-serif;padding:14px}
+textarea{resize:vertical;min-height:190px}
+input:focus,textarea:focus{border-color:var(--c)}
+::placeholder{color:var(--muted);opacity:.7}
+.stepper{display:grid;grid-template-columns:56px 1fr 56px;gap:8px}
+.stepper input{font:800 clamp(22px,4vw,30px) var(--display);text-align:center;min-width:0;-moz-appearance:textfield;appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.round{border:2px solid var(--c);color:var(--c);background:var(--surface2);border-radius:14px;font:800 24px var(--display)}
+.go{width:100%;border:0;border-radius:99px;padding:15px 20px;background:var(--green);color:var(--on);font-weight:700;font-size:16px}
+.go:hover{filter:brightness(1.1)}
+.error{border:2px solid var(--red);border-left-width:8px;border-radius:14px;padding:10px 14px;background:color-mix(in srgb,var(--red) 10%,var(--surface));font-weight:600}
+
+.out{flex:1;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:14px;border:2px dashed var(--line);border-radius:18px;padding:18px;background:var(--bg);text-align:center}
+.out.has{border-style:solid;border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surface))}
+.empty{font:800 40px var(--display);color:var(--line)}
+.text{font:700 clamp(20px,3vw,26px)/1.3 var(--display);overflow-wrap:anywhere;white-space:pre-wrap;max-height:420px;overflow:auto}
+.big{font:800 clamp(52px,9vw,76px)/1 var(--display);color:var(--c);font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:var(--surface2);border:2px solid var(--line);border-radius:14px;padding:12px 4px;min-width:0}
+.tile b{display:block;font:800 22px var(--display);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.copy{align-self:center;border:2px solid var(--c);background:transparent;border-radius:99px;padding:8px 22px;font-weight:700}
+.copy.done{background:var(--green);border-color:var(--green);color:var(--on)}
+.foot{border-top:2px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px}
+
+@media(max-width:760px){
+  .cols{grid-template-columns:minmax(0,1fr);gap:16px}
+  .card{padding:16px;border-radius:18px}
+}
+@media(hover:none){.card:hover,.q:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.panel textarea{flex:1}
+.stepper{margin:auto 0;grid-template-columns:clamp(56px,6vw,84px) 1fr clamp(56px,6vw,84px)}
+.stepper input{font-size:clamp(26px,4.4vw,60px);padding:clamp(14px,4vh,40px) 8px}
+#ntw-out .text{font-size:clamp(22px,2.8vw,42px);max-height:55vh}
+@media(min-width:900px){.big{font-size:clamp(76px,16vh,150px)}.tile b{font-size:32px}}
+.sh{flex-wrap:wrap}
+.swap{margin-left:auto;border:2px solid var(--c);background:var(--surface);border-radius:99px;padding:10px 20px;font-weight:700;min-height:44px}
+.swap:hover{background:color-mix(in srgb,var(--c) 22%,var(--surface))}
+@media(max-width:760px){.panel textarea{min-height:150px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3a17 17 0 0 0 0 34" style="stroke:var(--blue)" stroke-width="5"/><path d="M20 3a17 17 0 0 1 0 34" style="stroke:var(--violet)" stroke-width="5"/><path d="M14 14h12M14 20h12M14 26h7" stroke="#fff" stroke-width="2.6"/></svg>Clerical Jobs Tool</div>
+    <nav class="tabs" id="tabs" aria-label="Pages" hidden>
+      <button type="button" class="tab" data-go="home">Home</button>
+    </nav>
+  </div>
+
+  <div class="home" id="home">
+    <div class="stage">
+      <svg class="logo-ring" viewBox="6 6 348 348" role="group" aria-label="Clerical Jobs Tool">
+        <g class="ring-q" data-area="ntw"><path d="M174 14.1A166 166 0 0 0 174 345.9"/></g>
+        <g class="ring-q" data-area="wc"><path d="M186 14.1A166 166 0 0 1 186 345.9"/></g>
+        <g class="seg-q" tabindex="0" role="button" aria-label="Open Number to Words" data-go="ntw" data-area="ntw"><path d="M178.4 28A152 152 0 0 0 178.4 332L178.4 287A107 107 0 0 1 178.4 73Z" style="fill:var(--blue)"/></g>
+        <g class="seg-q" tabindex="0" role="button" aria-label="Open Word Count" data-go="wc" data-area="wc"><path d="M181.6 28A152 152 0 0 1 181.6 332L181.6 287A107 107 0 0 0 181.6 73Z" style="fill:var(--violet)"/></g>
+        <g class="core" tabindex="0" role="button" aria-label="Show latest results in the centre" data-act="core">
+          <circle cx="180" cy="180" r="103" fill="#000" stroke="none"/>
+          <g id="emblem"><rect x="140" y="128" width="80" height="104" rx="12" fill="#F6F7F9" stroke="none"/><path d="M157 156H203M157 178H203M157 200H183" stroke="#050608" stroke-width="10"/></g>
+          <g id="coreRead" aria-live="polite"></g>
+        </g>
+      </svg>
+      <p class="caption" id="caption" aria-live="polite"></p>
+    </div>
+    <div class="quad">
+      <button type="button" class="q" data-go="ntw" data-area="ntw" style="--c:var(--blue)">
+        <span class="name">Number to Words</span>
+        <span class="state" id="ntw-state"></span>
+        <span class="mini" aria-hidden="true"><b>125</b><i>→</i><b>One hundred twenty-five</b></span>
+      </button>
+      <button type="button" class="q" data-go="wc" data-area="wc" style="--c:var(--violet)">
+        <span class="name">Word Count</span>
+        <span class="state" id="wc-state"></span>
+        <span class="mini" aria-hidden="true"><b>Words</b><b>Characters</b><b>Sentences</b></span>
+      </button>
+    </div>
+  </div>
+
+  <section class="panel" id="tab-ntw" style="--c:var(--blue)" hidden>
+    <div class="sh"><span class="num">1</span><h2 id="ntw-title">Numbers to Words</h2><button type="button" class="swap" id="swap" data-act="swap">⇄ Words to Number</button></div>
+    <div class="cols">
+      <div class="card">
+        <div class="ch"><h3 id="ntw-in-title">Number</h3></div>
+        <div class="stepper">
+          <button type="button" class="round" data-step="-1" aria-label="Decrease">−</button>
+          <input type="text" inputmode="decimal" id="ntw-input" placeholder="1000" autocomplete="off" aria-label="Number">
+          <button type="button" class="round" data-step="1" aria-label="Increase">+</button>
+        </div>
+        <textarea id="w2n-input" placeholder="one thousand two hundred fifty" aria-label="Number in words" hidden></textarea>
+        <div class="error" id="ntw-error" role="alert" hidden></div>
+        <button type="button" class="go" id="ntw-go" data-act="ntw">Convert to Words</button>
+      </div>
+      <div class="card">
+        <div class="ch"><h3 id="ntw-out-title">In words</h3></div>
+        <div class="out" id="ntw-out" aria-live="polite"></div>
+        <button type="button" class="copy" id="ntw-copy" data-copy="ntw" hidden>Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-wc" style="--c:var(--violet)" hidden>
+    <div class="sh"><span class="num">2</span><h2>Word Count</h2></div>
+    <div class="cols">
+      <div class="card">
+        <div class="ch"><h3>Text</h3></div>
+        <textarea id="wc-input" placeholder="Your text" aria-label="Text to count"></textarea>
+        <div class="error" id="wc-error" role="alert" hidden></div>
+        <button type="button" class="go" data-act="wc">Count Words</button>
+      </div>
+      <div class="card">
+        <div class="ch"><h3>Count</h3></div>
+        <div class="out" id="wc-out" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot" id="foot" hidden>Largest number: 999,999,999,999,999 · Word: any run of characters between spaces · Sentence: ends in . ! or ?</footer>
+</main>
+
+<script>
+(function(){
+const ones = ['','one','two','three','four','five','six','seven','eight','nine',
+              'ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen',
+              'seventeen','eighteen','nineteen'];
+const tens = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+
+function numToWords(n) {
+  if (n === 0) return 'zero';
+  if (n < 0) return 'negative ' + numToWords(-n);
+
+  let result = '';
+
+  if (n >= 1e15) {
+    result += numToWords(Math.floor(n / 1e15)) + ' quadrillion ';
+    n %= 1e15;
+  }
+  if (n >= 1e12) {
+    result += numToWords(Math.floor(n / 1e12)) + ' trillion ';
+    n %= 1e12;
+  }
+  if (n >= 1e9) {
+    result += numToWords(Math.floor(n / 1e9)) + ' billion ';
+    n %= 1e9;
+  }
+  if (n >= 1e6) {
+    result += numToWords(Math.floor(n / 1e6)) + ' million ';
+    n %= 1e6;
+  }
+  if (n >= 1000) {
+    result += numToWords(Math.floor(n / 1000)) + ' thousand ';
+    n %= 1000;
+  }
+  if (n >= 100) {
+    result += ones[Math.floor(n / 100)] + ' hundred ';
+    n %= 100;
+  }
+  if (n >= 20) {
+    result += tens[Math.floor(n / 10)] + (n % 10 ? '-' + ones[n % 10] : '') + ' ';
+    n = 0;
+  } else if (n > 0) {
+    result += ones[n] + ' ';
+  }
+
+  return result.trim();
+}
+
+function numToWordsDecimal(raw) {
+  const isNeg = raw.trim().startsWith('-');
+  const absRaw = raw.trim().replace('-','').trim();
+  const parts = absRaw.split('.');
+
+  const intPart = parseInt(parts[0], 10);
+  let words = numToWords(intPart);
+
+  if (parts.length > 1 && parts[1] !== '') {
+    // read decimal digits individually
+    const decDigits = parts[1].split('').map(d => ones[parseInt(d,10)] || 'zero').join(' ');
+    words += ' point ' + decDigits;
+  }
+
+  return (isNeg ? 'negative ' : '') + words;
+}
+
+var KEY='clerical-jobs-tool-v1', results={ntw:''}, saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){saved={};}
+function $(id){return document.getElementById(id);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}}
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function empty(t){
+  $(t+'-out').className='out';
+  $(t+'-out').innerHTML='<div class="empty">—</div>';
+  $(t+'-error').hidden=true;
+  if(t==='ntw'){results.ntw='';$('ntw-copy').hidden=true;resetCopy($('ntw-copy'));}
+}
+function fail(msg){empty('ntw');$('ntw-error').textContent=msg;$('ntw-error').hidden=false;}
+function show(t,html){$(t+'-error').hidden=true;$(t+'-out').className='out has';$(t+'-out').innerHTML=html;}
+
+var SMALL={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
+var TENS={twenty:20,thirty:30,forty:40,fourty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+var SCALES=[['quadrillion',1e15,1000],['trillion',1e12,1000],['billion',1e9,1000],['million',1e6,1000],['crore',1e7,1e8],['lakh',1e5,100],['thousand',1e3,1000]].sort(function(a,b){return b[1]-a[1];});
+function has(o,k){return Object.prototype.hasOwnProperty.call(o,k);}
+function under100(t){
+  if(t.length===1){if(has(SMALL,t[0])&&SMALL[t[0]]>0) return SMALL[t[0]];if(has(TENS,t[0])) return TENS[t[0]];}
+  if(t.length===2&&has(TENS,t[0])&&has(SMALL,t[1])&&SMALL[t[1]]>0&&SMALL[t[1]]<10) return TENS[t[0]]+SMALL[t[1]];
+  return NaN;
+}
+function whole(t){
+  if(!t.length) return NaN;
+  for(var i=0;i<SCALES.length;i++){
+    var at=t.indexOf(SCALES[i][0]); if(at<0) continue;
+    var size=SCALES[i][1], left=whole(t.slice(0,at)), rest=t.slice(at+1);
+    if(rest[0]==='and') rest=rest.slice(1);
+    var right=rest.length?whole(rest):0;
+    return (left<SCALES[i][2]&&right<size)?left*size+right:NaN;
+  }
+  var h=t.indexOf('hundred');
+  if(h<0) return under100(t);
+  var a=under100(t.slice(0,h)), r=t.slice(h+1);
+  if(r[0]==='and') r=r.slice(1);
+  return a*100+(r.length?under100(r):0);
+}
+function wordsToNumber(text){
+  var t=text.toLowerCase().replace(/[-,]/g,' ').replace(/\.\s*$/,'').split(/\s+/).filter(Boolean);
+  var neg=t[0]==='negative'||t[0]==='minus'; if(neg) t=t.slice(1);
+  if(!t.length) return {error:'Add the number in words.'};
+  for(var i=0;i<t.length;i++){
+    if(t[i]==='a'||t[i]==='an') t[i]='one';
+    var w=t[i];
+    if(!(has(SMALL,w)||has(TENS,w)||w==='hundred'||w==='and'||w==='point'||SCALES.some(function(x){return x[0]===w;}))) return {error:'"'+w+'" is not a number word. Check the spelling.'};
+  }
+  var p=t.indexOf('point'), ints=p<0?t:t.slice(0,p), dec='';
+  if(p>=0){
+    var d=t.slice(p+1);
+    if(!d.length||!d.every(function(w){return has(SMALL,w)&&SMALL[w]<10;})) return {error:'After "point", use single digits, such as point zero five.'};
+    dec='.'+d.map(function(w){return SMALL[w];}).join('');
+  }
+  var n=(!ints.length&&dec)||(ints.length===1&&ints[0]==='zero')?0:whole(ints);
+  if(isNaN(n)) return {error:'Those words do not make one number. Check their order.'};
+  if(n>999999999999999) return {error:'Too large. Maximum is 999,999,999,999,999.'};
+  return {value:(neg?'-':'')+n.toLocaleString('en-US')+dec};
+}
+var reverse=false;
+function setDirection(r){
+  reverse=r;
+  $('ntw-title').textContent=r?'Words to Numbers':'Numbers to Words';
+  $('swap').textContent=r?'⇄ Number to Words':'⇄ Words to Number';
+  $('ntw-in-title').textContent=r?'Words':'Number';
+  $('ntw-out-title').textContent=r?'In digits':'In words';
+  $('ntw-go').textContent=r?'Convert to Number':'Convert to Words';
+  document.querySelector('.stepper').hidden=r;
+  $('w2n-input').hidden=!r;
+  empty('ntw');
+}
+function swap(){
+  var carried=results.ntw;
+  setDirection(!reverse);
+  if(carried){var id=reverse?'w2n':'ntw';saved[id]=reverse?carried:carried.replace(/,/g,'');$(id+'-input').value=saved[id];}
+  saved.reverse=reverse;save();
+}
+var RUN={
+  ntw:function(){
+    if(reverse){
+      var res=wordsToNumber($('w2n-input').value);
+      if(res.error) return fail(res.error);
+      show('ntw','<div class="text">'+res.value+'</div>');
+      results.ntw=res.value;$('ntw-state').textContent='Last: '+res.value;
+    }else{
+      var raw=$('ntw-input').value.replace(/[,\s]/g,'');
+      if(raw==='') return fail('Enter a number first.');
+      if(!/^-?(\d+\.?\d*|\.\d+)$/.test(raw)) return fail('Digits only, such as 1000 or 3.14.');
+      if(Math.abs(parseFloat(raw))>999999999999999) return fail('Too large. Maximum is 999,999,999,999,999.');
+      if(/^-?\./.test(raw)) raw=raw.replace('.','0.');
+      var w=numToWordsDecimal(raw.replace(/\.$/,''));
+      w=w.charAt(0).toUpperCase()+w.slice(1);
+      show('ntw','<div class="text">'+w+'</div>');
+      results.ntw=w;$('ntw-state').textContent='Last: '+$('ntw-input').value;
+    }
+    $('ntw-copy').hidden=false;resetCopy($('ntw-copy'));
+  },
+  wc:function(){
+    var text=$('wc-input').value;
+    if(text.trim()===''){empty('wc');$('wc-error').textContent='Add some text first.';$('wc-error').hidden=false;return;}
+    var n=text.trim().split(/\s+/).filter(Boolean).length, word=n===1?'word':'words';
+    var tiles=[[text.length,'Characters'],[text.replace(/\s/g,'').length,'No spaces'],[(text.match(/[.!?]+(?=\s|$)/g)||[]).length,'Sentences']];
+    show('wc','<div><div class="big">'+n.toLocaleString()+'</div><p class="label">'+word+'</p></div><div class="tiles">'+
+      tiles.map(function(x){return '<div class="tile"><b>'+x[0].toLocaleString()+'</b><small>'+x[1]+'</small></div>';}).join('')+'</div>');
+    $('wc-state').textContent='Last: '+n.toLocaleString()+' '+word;lastCount=n;
+  }
+};
+function resetCopy(b){clearTimeout(b.timer);b.textContent='Copy';b.classList.remove('done');}
+function copy(t,b){
+  var text=results[t];
+  function ok(){b.textContent='✓ Copied';b.classList.add('done');b.timer=setTimeout(function(){resetCopy(b);},2000);}
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+    var done=false;try{done=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);b.focus();if(done)ok();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok,fallback);
+  else fallback();
+}
+var lastCount=null;
+var NAMES={ntw:'Number to Words',wc:'Word Count'}, HINT={ntw:'Digits ⇄ words',wc:'Words, characters, sentences'};
+var COL={ntw:'var(--blue)',wc:'var(--violet)'}, coreMode=0;
+function light(id){
+  document.querySelectorAll('[data-area]').forEach(function(e){e.classList.toggle('lit',e.getAttribute('data-area')===id);});
+  $('caption').textContent=id?NAMES[id]+' · '+$(id+'-state').textContent:'';
+  $('caption').style.setProperty('--c',id?COL[id]:'var(--soft)');
+}
+function core(){
+  var views=[null], last=$('ntw-state').textContent, num=last.indexOf('Last: ')===0?last.slice(6):'';
+  if(num) views.push([num,'last number']);
+  if(lastCount!==null) views.push([lastCount.toLocaleString(),'words counted']);
+  var v=views[coreMode%views.length];
+  $('emblem').style.display=v?'none':'';
+  $('coreRead').innerHTML=v?'<text class="read" x="180" y="184" font-size="'+Math.min(52,Math.floor(270/Math.max(1,v[0].length)))+'">'+escapeHtml(v[0])+'</text><text class="read2" x="180" y="212">'+v[1]+'</text>':'';
+}
+function act(el){
+  if(el.dataset.go) go(el.dataset.go,true);
+  if(el.dataset.act==='swap') swap();
+  if(RUN[el.dataset.act]) RUN[el.dataset.act]();
+  if(el.dataset.act==='core'){
+    coreMode++;core();
+    var m=$('emblem');m.classList.remove('lift');m.getBoundingClientRect();m.classList.add('lift');
+  }
+}
+['pointerover','focusin'].forEach(function(n){document.addEventListener(n,function(e){
+  var a=e.target.closest('[data-area]');light(a?a.getAttribute('data-area'):null);
+});});
+document.addEventListener('keydown',function(e){
+  var g=e.target.closest&&e.target.closest('g[role=button]');
+  if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(g);}
+});
+function go(page,push){
+  if(!RUN[page]) page='home';
+  $('home').hidden=page!=='home';
+  $('tabs').hidden=page==='home';
+  $('foot').hidden=page==='home';
+  ['ntw','wc'].forEach(function(x){
+    $('tab-'+x).hidden=x!==page;
+      });
+  ['ntw','wc'].forEach(function(x){if(!$(x+'-state').textContent)$(x+'-state').textContent=HINT[x];});
+  coreMode=0;core();light(null);
+  if(push){try{history.pushState({page:page},'','#'+page);}catch(e){}}
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button,[data-go],[data-act]');if(!b)return;
+  act(b);
+  if(b.dataset.copy) copy(b.dataset.copy,b);
+  if(b.dataset.step){
+    var el=$('ntw-input'), v=parseFloat(el.value.replace(/[,\s]/g,''));
+    el.value=(isNaN(v)?0:v)+Number(b.dataset.step);
+    saved.ntw=el.value;save();empty('ntw');
+  }
+});
+window.addEventListener('popstate',function(){go(location.hash.slice(1),false);});
+setDirection(saved.reverse===true);
+[['ntw','ntw'],['w2n','ntw'],['wc','wc']].forEach(function(x){
+  var id=x[0], tool=x[1], el=$(id+'-input');
+  if(typeof saved[id]==='string') el.value=saved[id];
+  el.addEventListener('input',function(){saved[id]=el.value;save();empty(tool);});
+});
+empty('wc');
+$('ntw-input').addEventListener('keydown',function(e){if(e.key==='Enter') RUN.ntw();});
+go(location.hash.slice(1),false);
+})();
+</script>
+</body>
+</html>
